@@ -61,7 +61,7 @@ jobs:
       # Step 4: Pack and publish to Verdaccio using the secure token.
       - name: Publish to Verdaccio
         run: |
-          if [[ "$RELEASE_TAG" != "v$PACKAGE_VERSION" ]]; then
+          if [[ "${RELEASE_TAG#v}" != "$PACKAGE_VERSION" ]]; then
             echo "Tag $RELEASE_TAG does not match package version $PACKAGE_VERSION" >&2
             exit 1
           fi
